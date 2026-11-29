@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paisewise · Track Smart. Spend Wise.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <a class="logo" href="#dashboard" aria-label="Paisewise home">
+    <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+      <rect width="48" height="48" rx="14" fill="url(#lg)"/>
+      <path d="M12 17a4 4 0 0 1 4-4h15a2 2 0 0 1 0 4H16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="11" y="17" width="26" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2.4"/>
+      <circle cx="31" cy="26" r="2.4" fill="#fff"/>
+    </svg>
+    <span>Paisewise</span>
+  </a>
+  <div class="search"><span>🔍</span><input id="topSearch" type="search" placeholder="Search transactions…" aria-label="Search transactions"></div>
+  <div class="top-actions">
+    <button class="btn sm" id="quickAdd">＋ Add</button>
+    <div class="dropdown">
+      <button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔<i class="dot" id="bellDot" hidden></i></button>
+      <div class="panel" id="notifPanel" hidden></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+    <a class="profile-chip" href="#settings"><b id="avatar">P</b><span id="profName">You</span></a>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <nav>
+    <a href="#dashboard" data-page="dashboard">▦ Dashboard</a>
+    <a href="#transactions" data-page="transactions">⇄ Transactions</a>
+    <a href="#budgets" data-page="budgets">◔ Budgets</a>
+    <a href="#analytics" data-page="analytics">▤ Analytics</a>
+    <a href="#categories" data-page="categories">❖ Categories</a>
+    <a href="#settings" data-page="settings">⚙ Settings</a>
+  </nav>
+  <div class="tagline">Track Smart.<br>Spend Wise.</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="content">
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="page" id="dashboard">
+    <div class="page-head"><div><h1>Hello, <span class="nm"></span> 👋</h1><p class="muted">Here’s where your money stands today.</p></div><button class="btn" data-add>＋ Add transaction</button></div>
+    <div class="grid stats" id="stats"></div>
+    <div class="grid two">
+      <div class="card"><h3>Income vs Expenses</h3><div class="chart"><canvas id="cIE"></canvas></div></div>
+      <div class="card"><h3>Expense breakdown</h3><div class="chart"><canvas id="cCat"></canvas></div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><h3>Monthly spending overview</h3><div class="chart"><canvas id="cMonth"></canvas></div></div>
+      <div class="card"><h3>Monthly budget</h3><div id="dBudget"></div><h3 class="mt">Financial insights</h3><ul class="insights" id="insights"></ul></div>
+    </div>
+    <div class="card"><div class="row between"><h3>Recent transactions</h3><a href="#transactions" class="link">View all</a></div><div id="recent"></div></div>
+  </section>
+
+  <!-- ===== TRANSACTIONS ===== -->
+  <section class="page" id="transactions">
+    <div class="page-head"><div><h1>Transactions</h1><p class="muted">Add, edit, search and filter everything you spend or earn.</p></div><button class="btn" data-add>＋ Add transaction</button></div>
+    <div class="card filters">
+      <input id="fQ" type="search" placeholder="Search description, category…">
+      <select id="fType"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+      <select id="fCat"></select>
+      <input id="fFrom" type="date" aria-label="From date"><input id="fTo" type="date" aria-label="To date">
+      <button class="btn ghost" id="fReset">Reset</button>
+    </div>
+    <div class="card"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Method</th><th>Type</th><th class="r">Amount</th><th></th></tr></thead><tbody id="txBody"></tbody></table></div><p class="muted" id="txCount"></p></div>
+  </section>
+
+  <!-- ===== BUDGETS ===== -->
+  <section class="page" id="budgets">
+    <div class="page-head"><div><h1>Budgets</h1><p class="muted">Set limits and see how much room you have left this month.</p></div>
+      <div class="row"><button class="btn ghost" id="setTotal">Set monthly limit</button><button class="btn" id="addCatBudget">＋ Category budget</button></div></div>
+    <div class="card"><h3>This month</h3><div id="bList"></div></div>
+    <div class="grid two">
+      <div class="card"><div class="row between"><h3>Savings goals</h3><button class="btn sm" id="addGoal">＋ Goal</button></div><div id="goals"></div></div>
+      <div class="card"><div class="row between"><h3>Recurring expenses</h3><button class="btn sm" id="addRec">＋ Recurring</button></div><div id="recs"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== ANALYTICS ===== -->
+  <section class="page" id="analytics">
+    <div class="page-head"><div><h1>Analytics</h1><p class="muted">Reports and trends for the period you pick.</p></div>
+      <div class="row"><div class="seg" id="period"><button data-p="week">Weekly</button><button data-p="month" class="on">Monthly</button><button data-p="year">Yearly</button></div><button class="btn" id="csvBtn">Export CSV</button></div></div>
+    <div class="grid stats" id="aStats"></div>
+    <div class="grid two">
+      <div class="card"><h3>Income vs Expenses</h3><div class="chart"><canvas id="aIE"></canvas></div></div>
+      <div class="card"><h3>Category-wise spending</h3><div class="chart"><canvas id="aCat"></canvas></div></div>
+    </div>
+    <div class="card"><h3>Spending trend</h3><div class="chart"><canvas id="aTrend"></canvas></div></div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="page" id="categories">
+    <div class="page-head"><div><h1>Categories</h1><p class="muted">Ten built-in categories, plus any you add.</p></div><button class="btn" id="addCat">＋ Custom category</button></div>
+    <div class="grid cats" id="catGrid"></div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section class="page" id="settings">
+    <div class="page-head"><div><h1>Settings</h1><p class="muted">Profile, appearance and your data.</p></div></div>
+    <div class="grid two">
+      <div class="card"><h3>Profile</h3><form id="profForm" class="stack" novalidate>
+        <label>Name<input name="name" maxlength="30"></label><label>Email<input name="email" type="email"></label>
+        <label>Currency<select name="cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></label>
+        <p class="err" id="profErr"></p><button class="btn">Save profile</button></form></div>
+      <div class="card"><h3>Appearance & data</h3><div class="stack">
+        <button class="btn ghost" id="themeBtn2">Switch light / dark mode</button>
+        <button class="btn ghost" id="csvBtn2">Export transactions (CSV)</button>
+        <button class="btn ghost" id="demoBtn">Load demo data</button>
+        <button class="btn danger" id="resetBtn">Erase all data</button></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
